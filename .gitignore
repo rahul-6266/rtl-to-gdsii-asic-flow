@@ -1,0 +1,5 @@
+*.vvp
+*.vcd
+*.log
+alu32_synth.v
+runs/
