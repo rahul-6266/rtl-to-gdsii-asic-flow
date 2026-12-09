@@ -20,6 +20,8 @@ module tb_alu32;
     endtask
 
     initial begin
+        $dumpfile("tb_alu32.vcd");
+        $dumpvars(0, tb_alu32);
         rst_n = 0; repeat (2) @(posedge clk); @(negedge clk); rst_n = 1;
         check_op(4'd0, 32'd15, 32'd27, 32'd42, 1'b0);
         check_op(4'd1, 32'd50, 32'd50, 32'd0, 1'b1);
