@@ -1,0 +1,11 @@
+{
+  "DESIGN_NAME": "alu32",
+  "VERILOG_FILES": ["dir::../rtl/alu32.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 10.0,
+  "FP_SIZING": "absolute",
+  "DIE_AREA": "0 0 120 120",
+  "PL_TARGET_DENSITY_PCT": 60,
+  "PNR_SDC_FILE": "dir::../constraints/alu32.sdc",
+  "SIGNOFF_SDC_FILE": "dir::../constraints/alu32.sdc"
+}
