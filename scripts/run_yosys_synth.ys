@@ -1,0 +1,8 @@
+read_verilog rtl/alu32.v
+hierarchy -check -top alu32
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+abc -g AND,OR,XOR,NAND,NOR
+opt_clean
+stat
+write_verilog -noattr alu32_synth.v
