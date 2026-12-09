@@ -1,0 +1,26 @@
+name: ASIC Synthesis & RTL Flow CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Yosys, Icarus Verilog, and Verilator
+        run: sudo apt-get update && sudo apt-get install -y yosys iverilog verilator
+      - name: Lint RTL with Verilator
+        run: verilator --lint-only -Wall rtl/alu32.v
+      - name: Simulate RTL
+        run: |
+          iverilog -g2012 -Wall -o sim_rtl.vvp rtl/alu32.v tb/tb_alu32.v
+          vvp sim_rtl.vvp
+      - name: Run Yosys Synthesis & Print Cell Statistics
+        run: yosys -s scripts/run_yosys_synth.ys
