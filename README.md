@@ -49,6 +49,14 @@ bash scripts/run_openlane.sh
 - **RTL Simulation:** `ALL ALU32 ASIC FLOW TESTS PASSED`.
 - **Yosys `0.52` Synthesis (`stat`):** `1,580` total cells (`425` `$_AND_`, `32` `$_DFF_PN0_`, `1` `$_DFF_PN1_`, `757` `$_NAND_`, `57` `$_NOR_`, `37` `$_NOT_`, `205` `$_OR_`, `66` `$_XOR_`), `1,523` wires (`1,650` wire bits).
 
+## Simulation Waveforms
+
+![32-Bit ALU RTL Simulation Waveform](docs/waveforms/alu32_rtl_simulation.png)
+
+*Captured from genuine Icarus Verilog behavioral RTL simulation (`tb_alu32.vcd`, `0.0–90.0 ns` window):*
+- **Opcode Execution & Flags:** After `rst_n` release (`20 ns`), `alu_op[3:0]` drives `0x0` (`15 + 27 = 0x2A`, `zero = 0`), `0x1` (`50 - 50 = 0x0`, `zero = 1`), `0x2` (`0xF0F000FF & 0x0FF00F0F = 0x00F0000F`, `zero = 0`), `0x4` (`~0xAAAA5555 = 0x5555AAAA`, `zero = 0`), and `0x7` (`-5 < 3 = 0x1`, `zero = 0`).
+- *Note: This waveform represents behavioral RTL simulation of `alu32` prior to synthesis, not physical ASIC implementation or post-layout timing.*
+
 ## 11. Known Limitations
 - **Physical P&R / GDSII Status:** OpenLane (`OpenROAD`, `Magic`, `Netgen`, `KLayout`) and the `sky130A` PDK are not installed in the Ubuntu GitHub Actions runner; therefore, **Stages 1–3 (Lint, Simulation, Yosys Synthesis) are executed and verified in CI**, while **Stage 4 (P&R → GDSII → DRC/LVS)** is provided as a reproducible configuration (`openlane/config.json`) with **no fabricated area, timing, DRC, or LVS results**.
 
